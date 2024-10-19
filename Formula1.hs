@@ -10,7 +10,7 @@ data Driver = Driver { name :: String, points :: Int }
 --getValue list name = sum (map snd [x | x <- list, fst x == name])
 f1Results :: [[String]] -> [(String, Int)]
 f1Results [] = []
-f1Results races = take 10 (sumTotalPoints races)
+f1Results races = take 10 (qsort(sumTotalPoints races))
 
 --sumPoints races driver = (driver, sum [ points | (name, points) <- concat (applyAll races), name == driver])
 
