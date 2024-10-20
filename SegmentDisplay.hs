@@ -5,31 +5,39 @@ numbers = [[1,2,3,5,6,7], [6,3], [1,3,4,5,7], [1,3,4,6,7], [2,3,4,6],
            [1,2,4,6,7], [2,4,5,6,7], [1,3,6], [1,2,3,4,5,6,7], [1,2,3,4,6]]
 
 -- Funkcia na výpis číslice na 7-segmentovom displeji
-printNumber :: Int -> Int -> IO ()
-printNumber size num = putStr (sevenSegmentDisplay size num)
+--printNumber :: Int -> Int -> IO ()
+--printNumber size num = putStr (sevenSegmentDisplay size num)
 
 test :: IO ()
-test = printNumber 7 1234567890
+--test = printNumber 4 431
 --test = putStr(unlines (segments 7 15))
---test = putStr( unlines (segments 7 359))
+test = putStr( unlines (segments 7 1234567890))
 
 
 --sevenSegmentDisplay :: Int -> Int -> String
-sevenSegmentDisplay size num = unlines (segments size num)
+--sevenSegmentDisplay size num = unlines (segments size num)
 
 --segments :: Int -> Int -> [String]
-segments size num = foldr1 (zipWith (++)) segmentList
-    where
-        fillerList = filler size
-        segmentList = (map (\n -> segment size (getSegments n)) parsedNums)
-        parsedNums = parseDigits num
-        getSegments n = numbers !! n
+--segments size num = foldr1 (zipWith (++)) segmentList
+    --where
+       -- fillerList = filler size
+       -- segmentList
+       --  | length parsedNums == 1 = map (\n -> segment size (getSegments n)) parsedNums
+       --  | otherwise = map (\n -> segment size (getSegments n) ++ fillerList) parsedNums
+       -- parsedNums = parseDigits num
+       -- getSegments n = numbers !! n
+
 
 --segments :: Int -> Int -> [[String]]
---segments size num = concatMap (\n -> digit size (getSegments n)) parsedNums
-  --where
-    --parsedNums = parseDigits num
-    --getSegments n = numbers !! (n - 1)
+segments size num = foldr1 (zipWith(++)) ((map (\n -> func n) parsedNums))
+    where
+        func n
+         | n == last parsedNums = (segment size (getSegments n))
+         | otherwise = zipWith (++) (segment size (getSegments n)) (filler (height))
+        parsedNums = parseDigits num
+        getSegments n = numbers !! n
+        height = size*2-1
+
 
 parseDigits :: Int -> [Int]
 parseDigits 0 = []
@@ -72,7 +80,7 @@ seg4 size char = [(horizontalLine size char)]
 seg5 size char = replicate (size - 2) (fill size (verticalLine size char))
 seg6 size char = replicate (size - 2) (verticalLine size char)
 seg7 size char = [(horizontalLine size char)]
-filler size = replicate (size-1) (emptyVertical)
+filler height = replicate (height) (emptyVertical)
 
 
 --skusam size = unlines (lineH ++ (zipWith (++) lineVL lineVR)++ lineH)
@@ -92,5 +100,7 @@ verticalLine size char = replicate (1) char
 
 fill size str  = str ++ replicate (size - 2) ' '
 
-emptyVertical = replicate (1) ' '
+emptyVertical = replicate (1) ' ' 
+
+
 
