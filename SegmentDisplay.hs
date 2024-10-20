@@ -65,13 +65,13 @@ renderSegment num size char
 
 --segment size = unlines ((seg1 size '*') ++ (zipWith (++) (seg2 size '*') (seg3 size '*'))++ (seg4 size '*') ++ (zipWith (++) (seg5 size '*') (seg6 size '*')) ++ (seg7 size '*'))
 
-seg1 size char = [" " ++ (horizontalLine size char) ++ " "] 
-seg2 size char = replicate (size - 2) (fill size (verticalLine size char) ++ " ")
-seg3 size char = replicate (size - 2) (verticalLine size char ++ " ")
-seg4 size char = [" " ++ (horizontalLine size char) ++ " "]
-seg5 size char = replicate (size - 2) (fill size (verticalLine size char) ++ " ")
-seg6 size char = replicate (size - 2) (verticalLine size char ++ " ")
-seg7 size char = [" " ++ (horizontalLine size char) ++ " "]
+seg1 size char = [(horizontalLine size char)] 
+seg2 size char = replicate (size - 2) (fill size (verticalLine size char))
+seg3 size char = replicate (size - 2) (verticalLine size char)
+seg4 size char = [(horizontalLine size char)]
+seg5 size char = replicate (size - 2) (fill size (verticalLine size char))
+seg6 size char = replicate (size - 2) (verticalLine size char)
+seg7 size char = [(horizontalLine size char)]
 filler size = replicate (size-1) (emptyVertical)
 
 
