@@ -28,12 +28,11 @@ sevenSegmentDisplay size num = unlines (segments size num)
        -- getSegments n = numbers !! n
 
 
---segments :: Int -> Int -> [[String]]
-segments size num = foldr1 (zipWith(++)) ((map (\n -> func n) parsedNums))
+--segments :: Int -> Int -> [String]
+segments size num = foldr1 (zipWith(++)) ((map (\n -> func n) ( init parsedNums)) ++ [lastnum (last parsedNums)])
     where
-        func n
-         | n == last parsedNums = (segment size (getSegments n))
-         | otherwise = zipWith (++) (segment size (getSegments n)) (filler (height))
+        func n = zipWith (++) (segment size (getSegments n)) (filler (height))
+        lastnum n = (segment size (getSegments n))
         parsedNums = parseDigits num
         getSegments n = numbers !! n
         height = size*2-1
