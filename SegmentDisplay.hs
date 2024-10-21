@@ -102,5 +102,3 @@ fill size str  = str ++ replicate (size - 2) ' '
 
 emptyVertical = replicate (1) ' ' 
 
-
-
