@@ -13,16 +13,25 @@ validBirthNumbers date sex = addingnums date sex
 
 
 --addingnums ::  Date -> Sex -> [String]
-addingnums date@(Date y m d) sex
-    | year < 10 = ["0" ++ show(birthnum) ++ "/" ++ (padding x) | x <- random]
-    | otherwise = [show(birthnum) ++ "/" ++ (padding x) | x <- random]
+addingnums date@(Date y m d) sex = [(padding6 birthnum) ++ "/" ++ (padding4 x) | x <- random]
     where
         random = [x | x <- secondpart 0, isValid (x+((firstpart date sex)*10000)) == True]
         birthnum = firstpart date sex
         year = mod y 100
 
-padding :: Int -> String
-padding num
+
+padding6 :: Int -> String
+padding6 num
+    | num >= 10000 && num < 100000 = "0" ++ show(num)
+    | num >= 1000 && num < 10000 = "00" ++ show(num)
+    | num >= 100 && num < 1000 = "000" ++ show(num)
+    | num >= 10 && num < 100 = "0000" ++ show(num)
+    | num >= 1 && num < 10 = "00000" ++ show(num)
+    | num < 1 = "000000" ++ show(num)
+    | otherwise = show(num)
+
+padding4 :: Int -> String
+padding4 num
     | num >= 100 && num < 1000 = "0" ++ show(num)
     | num >= 10 && num < 100 = "00" ++ show(num)
     | num <= 10 = "000" ++ show(num)
